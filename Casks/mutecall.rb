@@ -29,6 +29,6 @@ cask "mutecall" do
 
   caveats <<~EOS
     Pour démarrer MuteCall après une première installation / To start MuteCall after a first install:
-      open -a MuteCall
+      open "#{appdir}/MuteCall.app"
   EOS
 end
