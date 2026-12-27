@@ -1,6 +1,6 @@
 cask "mutecall" do
-  version "2.23.2"
-  sha256 "8ed8240bc19c6ac1e15e0ab1d251975dbd4e045330c59bdc2eac0b0e4ad568dc"
+  version "2.24.0"
+  sha256 "7b43bea2c99fb07b84eac0f0e9f07171d80730bbe0c9fe82063246c2f66115ef"
 
   url "https://github.com/LaButteRonde/homebrew-mutecall/releases/download/v#{version}/MuteCall-darwin-arm64-#{version}.zip"
   name "MuteCall"
