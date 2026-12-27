@@ -16,18 +16,15 @@ cask "mutecall" do
   uninstall quit:   "com.lbr.mutecall",
             signal: ["TERM", "com.lbr.mutecall"]
 
-  # Pas d'« open » ici : ces étapes tournent dans un bac à sable qui interdit de lancer une app, et leur échec
-  # annule toute l'installation (essayé le 23/12/2026, Homebrew 7.0.21).
-  postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/MuteCall.app"]
-  end
-
   zap trash: [
     "~/Library/Application Support/mutecall",
     "~/Library/Preferences/com.lbr.mutecall.plist",
   ]
 
   caveats <<~EOS
+    Mise à jour depuis une version d'avant la 2.24.0 : macOS redemande une fois l'autorisation d'accessibilité.
+    Updating from a version before 2.24.0: macOS asks for the Accessibility permission again, just once.
+
     Pour démarrer MuteCall après une première installation / To start MuteCall after a first install:
       open "#{appdir}/MuteCall.app"
   EOS
