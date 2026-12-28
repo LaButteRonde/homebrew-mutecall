@@ -16,6 +16,18 @@ cask "mutecall" do
   uninstall quit:   "com.lbr.mutecall",
             signal: ["TERM", "com.lbr.mutecall"]
 
+  # Homebrew garde le dossier de l'ancienne version, et macOS y a retenu l'ancien signataire : il refuserait
+  # d'ouvrir l'app, signée autrement depuis. On la recopie dans un dossier neuf, sans toucher à sa quarantaine :
+  # macOS la contrôle toujours (MACC-112, essayé le 28/12/2026).
+  postflight_steps do
+    run "/bin/sh", args: [
+      "-c",
+      'cp -pR "$1" "$2/neuf" && mv "$1" "$2/ancien" && { mv "$2/neuf" "$1" || mv "$2/ancien" "$1"; }; ' \
+      'for d in neuf ancien; do [ ! -e "$2/$d" ] || rm -r "$2/$d"; done',
+      "dossier-neuf", "{{appdir}}/MuteCall.app", "{{staged_path}}"
+    ], must_succeed: false
+  end
+
   zap trash: [
     "~/Library/Application Support/mutecall",
     "~/Library/Preferences/com.lbr.mutecall.plist",
